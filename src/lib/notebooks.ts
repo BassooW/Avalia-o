@@ -37,7 +37,7 @@ function getCollectionUrl() {
     throw new ApiError("A URL do MockAPI precisa usar HTTP ou HTTPS.");
   }
 
-  return `${baseUrl.toString().replace(/\/+$/, "")}/notebook`;
+  return `${baseUrl.toString().replace(/\/+$/, "")}/notebooks`;
 }
 
 async function request(path = "", init?: RequestInit) {

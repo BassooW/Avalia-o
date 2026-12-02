@@ -9,11 +9,11 @@ Aplicação web para listar, cadastrar, editar, excluir e pesquisar notebooks. C
 
 ## Configuração
 
-1. No MockAPI, crie o recurso `notebook` com os campos `marca` e `modelo`. O campo `id` é gerado pelo serviço.
-2. Copie `.env.example` para `.env.local` e informe a URL base do seu projeto, sem `/notebook` no final:
+1. O recurso configurado no MockAPI é `notebooks`, com os campos `marca` e `modelo`. O campo `id` é gerado pelo serviço.
+2. Copie `.env.example` para `.env.local`. O endpoint já está configurado; se precisar alterá-lo, informe a URL base do projeto, sem `/notebooks` no final:
 
    ```env
-   NEXT_PUBLIC_MOCKAPI_BASE_URL=https://SEU-ID.mockapi.io/api/v1
+   NEXT_PUBLIC_MOCKAPI_BASE_URL=https://6b10a6141d9340df4e95d71d.mockapi.io
    ```
 
 3. Instale as dependências e inicie o servidor local:
@@ -23,7 +23,7 @@ Aplicação web para listar, cadastrar, editar, excluir e pesquisar notebooks. C
    npm run dev
    ```
 
-O cliente usa `GET`, `POST`, `PUT` e `DELETE` em `${NEXT_PUBLIC_MOCKAPI_BASE_URL}/notebook`. A URL base pode incluir o prefixo de versão do MockAPI, por exemplo `/api/v1`.
+O cliente usa `GET`, `POST`, `PUT` e `DELETE` em `${NEXT_PUBLIC_MOCKAPI_BASE_URL}/notebooks`.
 
 ## Produção na Vercel
 
