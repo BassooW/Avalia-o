@@ -6,6 +6,9 @@ export interface Notebook {
 
 export type NotebookInput = Omit<Notebook, "id">;
 
+const DEFAULT_MOCKAPI_BASE_URL =
+  "https://6b10a6141d9340df4e95d71d.mockapi.io";
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -17,12 +20,9 @@ export class ApiError extends Error {
 }
 
 function getCollectionUrl() {
-  const configuredUrl = process.env.NEXT_PUBLIC_MOCKAPI_BASE_URL?.trim();
-  if (!configuredUrl) {
-    throw new ApiError(
-      "Configure NEXT_PUBLIC_MOCKAPI_BASE_URL com a URL base do seu projeto MockAPI para conectar o inventário.",
-    );
-  }
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_MOCKAPI_BASE_URL?.trim() ||
+    DEFAULT_MOCKAPI_BASE_URL;
 
   let baseUrl: URL;
   try {

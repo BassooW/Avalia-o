@@ -9,25 +9,26 @@ Aplicação web para listar, cadastrar, editar, excluir e pesquisar notebooks. C
 
 ## Configuração
 
-1. O recurso configurado no MockAPI é `notebooks`, com os campos `marca` e `modelo`. O campo `id` é gerado pelo serviço.
-2. Copie `.env.example` para `.env.local`. O endpoint já está configurado; se precisar alterá-lo, informe a URL base do projeto, sem `/notebooks` no final:
+O cliente já está conectado ao recurso `notebooks` do MockAPI, com os campos `id`, `marca` e `modelo`. O `id` é gerado pelo serviço. Não é necessário configurar variáveis para executar o deploy atual.
 
-   ```env
-   NEXT_PUBLIC_MOCKAPI_BASE_URL=https://6b10a6141d9340df4e95d71d.mockapi.io
-   ```
+Para usar outra API, copie `.env.example` para `.env.local` e altere a URL base, sem `/notebooks` no final:
 
-3. Instale as dependências e inicie o servidor local:
+```env
+NEXT_PUBLIC_MOCKAPI_BASE_URL=https://SEU-ID.mockapi.io
+```
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+Instale as dependências e inicie o servidor local:
 
-O cliente usa `GET`, `POST`, `PUT` e `DELETE` em `${NEXT_PUBLIC_MOCKAPI_BASE_URL}/notebooks`.
+```bash
+npm install
+npm run dev
+```
+
+O cliente usa `GET`, `POST`, `PUT` e `DELETE` em `${NEXT_PUBLIC_MOCKAPI_BASE_URL}/notebooks`. Se a variável não estiver definida, usa o endpoint fornecido pelo projeto.
 
 ## Produção na Vercel
 
-Importe este repositório na Vercel e configure `NEXT_PUBLIC_MOCKAPI_BASE_URL` nas variáveis de ambiente de **Production**, **Preview** e **Development**. A variável é incorporada durante o build: faça um novo deploy sempre que alterá-la.
+Com o repositório conectado à Vercel, cada atualização em `main` inicia um novo deploy. Não é necessário adicionar variáveis de ambiente para o endpoint MockAPI configurado.
 
 O projeto também pode ser compilado e executado como servidor Node.js:
 
